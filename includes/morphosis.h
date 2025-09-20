@@ -24,6 +24,11 @@ void						init_vertex(t_data *data);
 void 						error(int errno, t_data *data);
 float						s_size_warning(float size);
 
+// Mouse control functions
+void						mouse_callback(GLFWwindow* window, double xpos, double ypos);
+void						scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
+extern float				yaw, pitch;  // Mouse control variables
+
 float3						**arr_float3_cat(float3 **f_from, float3 **f_to, uint2 *len);
 float3 						**alloc_float3_arr(float3 **mem, uint2 *len);
 
