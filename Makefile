@@ -52,8 +52,8 @@ LIB_INC_DIR = ./libft/
 LIB_INCS = $(addprefix $(LIB_INC_DIR), $(LIB_INC))
 
 FLAGS = -O3 -Wall -I$(INC_DIR) -I$(LIB_INC_DIR)
-GL_LIBS = -framework OpenGL -lGLEW -lglfw -I/usr/local/include
-OPENSSL_LIB = -lssl -lcrypto -L/usr/local/opt/openssl@1.1/lib -I/usr/local/opt/openssl@1.1/include
+GL_LIBS = -framework OpenGL -L/opt/homebrew/lib -lGLEW -lglfw -I/opt/homebrew/include
+OPENSSL_LIB = -L/opt/homebrew/opt/openssl@3/lib -lssl -lcrypto -I/opt/homebrew/opt/openssl@3/include
 
 all: $(NAME)
 
@@ -76,3 +76,25 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+# Debug build target
+debug: CFLAGS += -g -DDEBUG -fsanitize=address
+debug: $(NAME)
+
+# Address sanitizer build
+asan: CFLAGS += -fsanitize=address -g -O0
+asan: $(NAME)
+
+# Clean debug artifacts
+clean-debug:
+	@rm -f morphosis_debug morphosis_prof gmon.out
+	@rm -f *.dSYM
+
+# Run with gdb
+gdb: $(NAME)
+	gdb ./$(NAME)
+
+# Quick test
+test: $(NAME)
+	./$(NAME) -d
+
+.PHONY: debug asan clean-debug gdb test

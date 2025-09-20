@@ -2,11 +2,8 @@
 
 void 						framebuffer_size_callback(GLFWwindow *window, int width, int height)
 {
-	int 				i = 0;
+	(void)window;  // Suppress unused parameter warning
 	glViewport(0, 0, width, height);
-
-	if (window)
-		i++;
 }
 
 void 						processInput(GLFWwindow *window, t_gl *gl)
@@ -47,7 +44,10 @@ void 						init_gl(t_gl *gl)
 
 void 						terminate_gl(t_gl *gl)
 {
-	glDeleteVertexArrays(1, &gl->vao);
+	// Check if VAO functions are available before calling
+	if (glDeleteVertexArrays && gl->vao != 0) {
+		glDeleteVertexArrays(1, &gl->vao);
+	}
 	glDeleteBuffers(1, &gl->vbo);
 	glDeleteProgram(gl->shaderProgram);
 	glfwTerminate();

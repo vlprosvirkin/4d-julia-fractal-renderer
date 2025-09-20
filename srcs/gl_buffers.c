@@ -9,6 +9,12 @@ void 						createVBO(t_gl *gl, GLsizeiptr size, GLfloat *points)
 
 void						createVAO(t_gl *gl)
 {
-	glGenVertexArrays(1, &gl->vao);
-	glBindVertexArray(gl->vao);
+	// Check if VAO functions are available (macOS compatibility)
+	if (glGenVertexArrays && glBindVertexArray) {
+		glGenVertexArrays(1, &gl->vao);
+		glBindVertexArray(gl->vao);
+	} else {
+		// Fallback for systems without VAO support
+		gl->vao = 0;
+	}
 }
