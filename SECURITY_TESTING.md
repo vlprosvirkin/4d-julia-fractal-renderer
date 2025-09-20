@@ -6,7 +6,6 @@
 
 ### 1. `quick_test.sh` - Быстрое тестирование
 **Назначение**: Быстрая проверка базовой функциональности и основных проблем
-**Время выполнения**: ~2-3 минуты
 **Использование**:
 ```bash
 cd "/Users/vlprosvirkin/Projects/Cursor hackathon"
@@ -23,7 +22,6 @@ cd "/Users/vlprosvirkin/Projects/Cursor hackathon"
 
 ### 2. `safe_test_run.sh` - Полное тестирование безопасности
 **Назначение**: Комплексный анализ безопасности в изолированной среде
-**Время выполнения**: ~10-15 минут
 **Использование**:
 ```bash
 cd "/Users/vlprosvirkin/Projects/Cursor hackathon"

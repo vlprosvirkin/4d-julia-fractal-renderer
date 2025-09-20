@@ -51,14 +51,15 @@ LIB_INC = libft.h get_next_line.h
 LIB_INC_DIR = ./libft/
 LIB_INCS = $(addprefix $(LIB_INC_DIR), $(LIB_INC))
 
-FLAGS = -O3 -Wall -I$(INC_DIR) -I$(LIB_INC_DIR)
+FLAGS = -O3 -Wall -I$(INC_DIR) -I$(LIB_INC_DIR) -pthread
 GL_LIBS = -framework OpenGL -L/opt/homebrew/lib -lGLEW -lglfw -I/opt/homebrew/include
 OPENSSL_LIB = -L/opt/homebrew/opt/openssl@3/lib -lssl -lcrypto -I/opt/homebrew/opt/openssl@3/include
+THREAD_LIBS = -pthread
 
 all: $(NAME)
 
 $(NAME): $(OBJ_DIR) $(OBJS)
-		clang $(OBJS) ./libft/libft.a -o $(NAME) $(GL_LIBS) $(OPENSSL_LIB)
+		clang $(OBJS) ./libft/libft.a -o $(NAME) $(GL_LIBS) $(OPENSSL_LIB) $(THREAD_LIBS)
 
 $(OBJ_DIR):
 		mkdir -p $@

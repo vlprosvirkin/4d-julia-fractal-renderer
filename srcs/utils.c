@@ -3,28 +3,44 @@
 float3 						**alloc_float3_arr(float3 **mem, uint2 *len)
 {
 	uint 					size;
+	float3					*triangle_pool;
 
 	size = len->x + len->y;
 	if (!size)
 		return NULL;
 	if (!mem)
 	{
+		// Allocate array of pointers
 		if (!(mem = (float3 **)malloc(sizeof(float3 *) * size)))
 			return NULL;
-		for (uint c = len->x; c < size; c++)
+		// Allocate contiguous memory pool for all triangles
+		if (!(triangle_pool = (float3 *)malloc(size * 3 * sizeof(float3))))
 		{
-			if (!(mem[c] = (float3 *)malloc(3 * sizeof(float3))))
-				return NULL;
+			free(mem);
+			return NULL;
+		}
+		// Point each array element to its triangle in the pool
+		for (uint c = 0; c < size; c++)
+		{
+			mem[c] = &triangle_pool[c * 3];
 		}
 	}
 	else
 	{
+		// Reallocate array of pointers
 		if (!(mem = (float3 **)realloc(mem, sizeof(float3 *) * size)))
 			return NULL;
+		// Allocate new contiguous memory pool for additional triangles
+		if (!(triangle_pool = (float3 *)malloc((size - len->x) * 3 * sizeof(float3))))
+		{
+			// If allocation fails, we need to clean up the realloc'd mem
+			free(mem);
+			return NULL;
+		}
+		// Point new array elements to their triangles in the pool
 		for (uint c = len->x; c < size; c++)
 		{
-			if (!(mem[c] = (float3 *)malloc(3 * sizeof(float3))))
-				return NULL;
+			mem[c] = &triangle_pool[(c - len->x) * 3];
 		}
 	}
 	return mem;
