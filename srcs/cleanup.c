@@ -50,6 +50,8 @@ void 						clean_up(t_data *data)
 			clean_gl(data->gl);
 		if (data->fract)
 			clean_fract(data->fract);
+		if (data->ui)
+			free(data->ui);
 		if (data->vertexpos)
 			free(data->vertexpos);
 		if (data->vertexval)

@@ -11,6 +11,9 @@ SRC = 	main.c \
 		sample_julia.c \
 		polygonisation.c \
 		write_obj.c \
+		ui_menu.c \
+		simple_gui.c \
+		gui_app.c \
 		\
 		gl_draw.c \
         gl_utils.c \
@@ -51,7 +54,7 @@ LIB_INC = libft.h get_next_line.h
 LIB_INC_DIR = ./libft/
 LIB_INCS = $(addprefix $(LIB_INC_DIR), $(LIB_INC))
 
-FLAGS = -O3 -Wall -I$(INC_DIR) -I$(LIB_INC_DIR) -pthread
+FLAGS = -O3 -Wall -I$(INC_DIR) -I$(LIB_INC_DIR) -I. -pthread
 GL_LIBS = -framework OpenGL -L/opt/homebrew/lib -lGLEW -lglfw -I/opt/homebrew/include
 OPENSSL_LIB = -L/opt/homebrew/opt/openssl@3/lib -lssl -lcrypto -I/opt/homebrew/opt/openssl@3/include
 THREAD_LIBS = -pthread

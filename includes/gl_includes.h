@@ -22,8 +22,8 @@
 void 						init_gl(t_gl *gl);
 t_matrix 					*initGlMatrices(void);
 
-void 						run_graphics(t_gl *gl, float3 max, float3 min);
-void 						gl_render(t_gl *gl);
+void 						run_graphics(t_gl *gl, float3 max, float3 min, t_data *data);
+void 						gl_render(t_gl *gl, t_data *data);
 
 void 						framebuffer_size_callback(GLFWwindow *window, int width, int height);
 void 						processInput(GLFWwindow *window, t_gl *gl);

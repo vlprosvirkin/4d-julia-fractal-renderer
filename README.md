@@ -1,97 +1,164 @@
-# Is this javascripts?😫
+# Morphosis - 4D Julia Set Fractal Renderer
 
-## 🎯 Hackathon Task Overview
+A powerful OpenGL-based application for generating and visualizing 4D Julia set fractals with interactive controls and export capabilities.
 
-Welcome to the **Cursor Reverse Engineering Challenge**! 
+## Features
 
-This task simulates a real-world scenario where you're given a legacy codebase that has fallen into disrepair. Your mission is to understand the codebase and revive the algorithm, identify and fix issues, optimize performance, and potentially add new features.
+- **4D Julia Set Generation**: Create complex mathematical fractals using quaternion mathematics
+- **Interactive 3D Visualization**: Real-time OpenGL rendering with mouse controls
+- **GUI Interface**: Simple graphical interface with colored buttons for easy operation
+- **OBJ Export**: Export generated fractals as 3D models for use in other applications
+- **Custom Parameters**: Adjust fractal parameters including quaternion components, step size, and iterations
 
-While the core algorithms are sound and functional, the code has accumulated various maintenance issues that prevent it from running properly. You will face various issues while diving into the codebase - it's up to you to discover potential bugs, missed optimization oportunities, usage scenarios, and if you can, implement aditional features!
-
-## 🏆 Success Criteria (Tiered System)
-
-You must demonstrate deep code understanding and create comprehensive documentation for each tier achieved.
-
-### Tier 1: Make It Launch 🚀
-**Objective**: Get the code compiling and running successfully
-- Fix compilation errors and runtime failures
-- Ensure the basic functionale works
-- Document all issues found and fixes applied
-- Create code documentation explaining the core algorithms
-
-### Tier 2: Optimize Performance ⚡️
-**Objective**: Improve code efficiency and maintainability
-- Identify and resolve performance bottlenecks
-- Clean up code inconsistencies and technical debt
-- Implement optimizations while preserving functionality
-- Document optimization decisions and their impact
-
-### Tier 3: Add Features ✨
-**Objective**: Extend functionality with new capabilities
-- Dynamic rendering? Variations and new types? Deep zooms? Scan-line algo and raytracing?
-- Add user interface improvements or configuration options
-- Enhance the mathematical algorithms
-- Document new features and their implementation
-
-## 🎯 Participant Goals
-
-1. **Fix the Code**: Identify and resolve all issues preventing successful execution
-2. **Understand the Logic**: Demonstrate comprehension of the algorithms
-3. **Create Documentation**: Produce comprehensive documentation of:
-   - Code structure and algorithms
-   - Issues found and solutions implemented
-   - Optimization decisions and their rationale
-   - Any new features added
-
-## 🛠 Getting Started
+## Quick Start
 
 ### Prerequisites
-- C compiler (GCC/Clang recommended)
-- OpenGL development libraries
-- GLFW library
-- Build system (Make or CMake)
 
-## 🔍 Common Challenges You'll Encounter
+- macOS with Xcode Command Line Tools
+- OpenGL support
+- GLFW and GLEW libraries (installed via Homebrew)
 
-As you work through this codebase, you may encounter several types of issues:
+### Installation
 
-- Build System Confusion
-- Code Quality Issues
-- Missing Dependencies
-- Runtime Errors
-- Performance Inefficiencies
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd cursor-reverse-hackathon
+```
 
-Remember: The core algorithms are correct - the challenges are in the implementation and maintenance aspects!
+2. Install dependencies:
+```bash
+brew install glfw glew
+```
 
-## 📋 Submission Requirements
+3. Compile the project:
+```bash
+make clean && make
+```
 
-For each tier you complete, submit:
+## Usage
 
-1. **Working Code**: The fixed/optimized/enhanced codebase
-2. **Documentation**:
-   - Code comments and README updates
-   - Technical documentation explaining algorithms
-   - Change log documenting all modifications
-   - Performance analysis (for Tier 2+)
-3. **Demonstration**: Screenshots/videos of the working application
-4. **Process Documentation**: Description of your debugging process and problem-solving approach
+### Command Line Options
 
-## 🏅 Winner Selection Criteria
+```bash
+# Launch GUI interface
+./morphosis -gui
 
-Winners will be selected based on:
+# Direct visualization with default parameters
+./morphosis -d
 
-1. **Code Quality**: Clean, well-documented, and maintainable solutions
-2. **Technical Depth**: Demonstrated understanding of algorithms and optimizations
-3. **Documentation Excellence**: Comprehensive and clear documentation
-4. **Innovation**: Creative solutions and feature additions (Tier 3)
-5. **Efficiency**: Performance improvements and optimization quality (Tier 2+)
+# Custom parameters (step_size qx qy qz qw)
+./morphosis 0.05 -0.2 0.8 0.0 0.0
 
-## 💡 Tips for Success
+# Matrix-based generation
+./morphosis -m matrix_file.txt
 
-1. **Start Small**: Understand what you are working with, begin with compilation issues before tackling optimizations
-2. **Document As You Go**: Keep detailed notes of problems and solutions
-3. **Test Frequently**: Run the application after each major change
-4. **Read the Code**: Understand the algorithms before making changes
-5. **Version Control**: Use git to track your changes and revert if needed
+# Export OBJ file
+./morphosis -o output.obj
+```
 
-**Good luck!** 🌌
+### GUI Controls
+
+The GUI provides a simple interface with colored buttons:
+
+- **Red Button (1)**: Launch 3D Visualization
+- **Green Button (2)**: Regenerate Fractal with current parameters
+- **Blue Button (3)**: Export OBJ File
+- **Magenta Button (4)**: Reset Parameters to defaults
+- **ESC**: Exit application
+
+### 3D Visualization Controls
+
+When in visualization mode:
+
+- **Mouse**: Rotate camera around the fractal
+- **Mouse Wheel**: Zoom in/out
+- **R**: Reset camera position
+- **ESC**: Exit visualization
+
+## Technical Details
+
+### Architecture
+
+- **Language**: C with OpenGL
+- **Graphics**: OpenGL 3.3+ with GLFW for window management
+- **Mathematics**: Custom quaternion and complex number libraries
+- **Rendering**: Real-time 3D visualization with shader-based rendering
+
+### Key Components
+
+- `main.c`: Application entry point and command-line parsing
+- `gui_app.c`: GUI interface implementation
+- `gl_draw.c`: OpenGL rendering and visualization
+- `build_fractal.c`: Fractal generation algorithms
+- `lib_complex.c`: Mathematical computation library
+
+### Fractal Parameters
+
+- **Quaternion Components (qx, qy, qz, qw)**: Define the Julia set shape
+- **Step Size**: Controls resolution and detail level
+- **Iterations**: Maximum number of iterations for convergence
+
+## Examples
+
+### Basic Usage
+```bash
+# Start with GUI
+./morphosis -gui
+
+# Generate a specific fractal
+./morphosis 0.05 -0.2 0.8 0.0 0.0
+
+# Export to OBJ
+./morphosis -o my_fractal.obj
+```
+
+### Parameter Examples
+```bash
+# High detail fractal
+./morphosis 0.01 -0.2 0.8 0.0 0.0
+
+# Different quaternion values
+./morphosis 0.05 0.1 -0.3 0.7 0.1
+
+# Low iteration count for faster generation
+./morphosis 0.1 -0.2 0.8 0.0 0.0
+```
+
+## File Structure
+
+```
+├── srcs/           # Source code
+├── includes/       # Header files
+├── shaders/        # OpenGL shaders
+├── libft/          # Custom C library
+├── obj/            # Compiled objects
+├── Makefile        # Build configuration
+└── README.md       # This file
+```
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Compilation Errors**: Ensure all dependencies are installed
+2. **OpenGL Issues**: Check graphics driver compatibility
+3. **GUI Not Responding**: Try the direct visualization mode (`-d`)
+
+### Performance Tips
+
+- Use larger step sizes for faster generation
+- Reduce iteration count for quicker results
+- Close other graphics-intensive applications
+
+## Contributing
+
+This project is part of a hackathon submission. For improvements or bug reports, please create an issue or submit a pull request.
+
+## License
+
+This project is open source. Please check the license file for details.
+
+---
+
+**Note**: This application is designed for educational and research purposes in fractal mathematics and computer graphics.

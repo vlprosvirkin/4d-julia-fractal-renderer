@@ -1,6 +1,6 @@
 #include "morphosis.h"
 
-void 						run_graphics(t_gl *gl, float3 max, float3 min)
+void 						run_graphics(t_gl *gl, float3 max, float3 min, t_data *data)
 {
 	gl_scale_tris(gl, max, min);
 
@@ -11,17 +11,17 @@ void 						run_graphics(t_gl *gl, float3 max, float3 min)
 	makeShaderProgram(gl);
 	gl_set_attrib_ptr(gl, "pos", 3,3, 0);
 	gl_calc_transforms(gl);
-	gl_render(gl);
+	gl_render(gl, data);
 
 	terminate_gl(gl);
 }
 
-void							gl_render(t_gl *gl)
+void							gl_render(t_gl *gl, t_data *data)
 {
 	extern float yaw, pitch;  // Access mouse control variables
-	vec3					front;
-	vec3					right;
+	extern float camera_radius;  // Access zoom control variable
 	vec3					up;
+	
 	glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 	while (!glfwWindowShouldClose(gl->window))
 	{
@@ -31,14 +31,13 @@ void							gl_render(t_gl *gl)
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 		// Calculate camera position orbiting around center
-		float radius = 3.0f;
 		vec3 cameraPos = {
-			radius * cos(glm_rad(yaw)) * cos(glm_rad(pitch)),
-			radius * sin(glm_rad(pitch)),
-			radius * sin(glm_rad(yaw)) * cos(glm_rad(pitch))
+			camera_radius * cos(glm_rad(yaw)) * cos(glm_rad(pitch)),
+			camera_radius * sin(glm_rad(pitch)),
+			camera_radius * sin(glm_rad(yaw)) * cos(glm_rad(pitch))
 		};
 		
-		// Always look at center
+		// Always look at center (0, 0, 0)
 		vec3 center = {0.0f, 0.0f, 0.0f};
 		
 		// Calculate up vector
@@ -54,7 +53,7 @@ void							gl_render(t_gl *gl)
 		glm_vec3_cross(right, cameraDirection, up);
 		glm_vec3_normalize(up);
 
-		// Update view matrix
+		// Update view matrix to look at center
 		glm_lookat(cameraPos, center, up, gl->matrix->view_mat);
 		glUniformMatrix4fv(gl->matrix->view, 1, GL_FALSE, (float *)gl->matrix->view_mat);
 

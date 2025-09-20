@@ -29,6 +29,26 @@ void						mouse_callback(GLFWwindow* window, double xpos, double ypos);
 void						scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 extern float				yaw, pitch;  // Mouse control variables
 
+// UI Menu functions
+t_ui_menu					*init_ui_menu(void);
+void						render_ui_menu(t_gl *gl, t_ui_menu *ui);
+void						handle_ui_input(GLFWwindow *window, t_ui_menu *ui, t_data *data);
+void						regenerate_fractal(t_data *data);
+void						process_text_input(t_data *data);
+
+// Simple GUI functions
+void						render_simple_gui(t_gl *gl, t_ui_menu *ui);
+void						handle_simple_gui_input(GLFWwindow *window, t_ui_menu *ui, t_data *data);
+
+// GUI Application functions
+int							run_gui_app(t_data *data);
+void						render_visualization_gui(GLFWwindow* window, t_data *data);
+GLFWwindow*					create_visualization_window(void);
+void						run_visualization_in_window(GLFWwindow* window, t_data *data);
+GLuint						create_simple_shader_program(void);
+
+
+
 float3						**arr_float3_cat(float3 **f_from, float3 **f_to, uint2 *len);
 float3 						**alloc_float3_arr(float3 **mem, uint2 *len);
 

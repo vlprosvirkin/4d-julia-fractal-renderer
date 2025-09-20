@@ -55,6 +55,7 @@ t_data						*init_data(void)
 		error(MALLOC_FAIL_ERR, NULL);
 	data->gl = init_gl_struct();
 	data->fract = init_fract();
+	data->ui = init_ui_menu();
 	data->vertexpos = NULL;
 	data->vertexval = NULL;
 	data->triangles = NULL;

@@ -70,6 +70,17 @@ typedef struct				s_fract
 	t_voxel 				voxel[8];
 }							t_fract;
 
+typedef struct 				s_ui_menu
+{
+	int						show_menu;
+	int						menu_item;
+	char					input_text[256];
+	float					input_params[4];
+	float					input_step_size;
+	int						input_iterations;
+	int						text_input_mode;
+}							t_ui_menu;
+
 typedef struct 				s_data
 {
 	t_gl					*gl;
@@ -77,6 +88,7 @@ typedef struct 				s_data
 	float3 					*vertexpos;
 	float					*vertexval;
 	float3					**triangles;
+	t_ui_menu				*ui;
 
 	uint2 					len;
 }							t_data;

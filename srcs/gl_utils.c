@@ -39,35 +39,58 @@ void mouse_callback(GLFWwindow* window, double xpos, double ypos)
 		pitch = -89.0f;
 }
 
+// Global radius variable for zoom control
+float camera_radius = 3.0f;
+
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 {
-	// Zoom functionality can be added here
 	(void)window;
 	(void)xoffset;
-	(void)yoffset;
+	
+	// Zoom in/out with mouse wheel
+	camera_radius -= (float)yoffset * 0.5f;
+	
+	// Constrain radius to reasonable limits
+	if (camera_radius < 1.0f)
+		camera_radius = 1.0f;
+	if (camera_radius > 10.0f)
+		camera_radius = 10.0f;
 }
 
 void 						processInput(GLFWwindow *window, t_gl *gl)
 {
+	static int last_s_state = GLFW_RELEASE;
+	static int last_r_state = GLFW_RELEASE;
+	
 	if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
 		glfwSetWindowShouldClose(window, GL_TRUE);
-	if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+	
+	// Export with S key (only on key press, not hold)
+	int current_s_state = glfwGetKey(window, GLFW_KEY_S);
+	if (current_s_state == GLFW_PRESS && last_s_state == GLFW_RELEASE)
 	{
+		printf("Exporting fractal to OBJ file...\n");
 		gl->export = 1;
 		glfwSetWindowShouldClose(window, GL_TRUE);
 	}
+	last_s_state = current_s_state;
 	
-	// Reset camera with R key
-	if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+	// Reset camera with R key (only on key press, not hold)
+	int current_r_state = glfwGetKey(window, GLFW_KEY_R);
+	if (current_r_state == GLFW_PRESS && last_r_state == GLFW_RELEASE)
 	{
+		printf("Resetting camera...\n");
 		yaw = 0.0f;
 		pitch = 0.0f;
+		camera_radius = 3.0f;
 		firstMouse = true;
 	}
+	last_r_state = current_r_state;
 }
 
 void 						init_gl(t_gl *gl)
 {
+	printf("DEBUG: Initializing OpenGL...\n");
 	glfwInit();
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
@@ -77,21 +100,34 @@ void 						init_gl(t_gl *gl)
 	glfwWindowHint(GLFW_DEPTH_BITS, 24);
 	glfwWindowHint(GLFW_STENCIL_BITS, 8);
 
+	printf("DEBUG: Creating GLFW window (%dx%d)...\n", SRC_WIDTH, SRC_HEIGHT);
 	gl->window = glfwCreateWindow(SRC_WIDTH, SRC_HEIGHT, "Morphosis", NULL, NULL);
-	glfwMakeContextCurrent(gl->window);
-	glewExperimental = GL_TRUE;
-	glewInit();
 	if (!gl->window)
 	{
-		printf("Failed to create GLFW window\n");
+		printf("ERROR: Failed to create GLFW window\n");
 		glfwTerminate();
 		exit (1);
 	}
+	printf("DEBUG: GLFW window created successfully\n");
+	
+	glfwMakeContextCurrent(gl->window);
+	printf("DEBUG: OpenGL context made current\n");
+	
+	glewExperimental = GL_TRUE;
+	GLenum glew_result = glewInit();
+	if (glew_result != GLEW_OK) {
+		printf("ERROR: Failed to initialize GLEW: %s\n", glewGetErrorString(glew_result));
+		glfwTerminate();
+		exit(1);
+	}
+	printf("DEBUG: GLEW initialized successfully\n");
+	
 	glfwSetFramebufferSizeCallback(gl->window, framebuffer_size_callback);
 	glfwSetCursorPosCallback(gl->window, mouse_callback);
 	glfwSetScrollCallback(gl->window, scroll_callback);
 	glfwSetInputMode(gl->window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 	glEnable(GL_DEPTH_TEST);
+	printf("DEBUG: OpenGL initialization completed\n");
 }
 
 void 						terminate_gl(t_gl *gl)
